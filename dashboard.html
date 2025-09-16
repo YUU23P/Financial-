@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard Futuristik</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/heroicons@2.1.3/24/outline/index.js"></script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                font-family: 'Poppins', sans-serif;
+            }
+        }
+
+        /* Definisi animasi kustom */
+        @layer utilities {
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.8s ease-in-out forwards;
+            }
+            .animate-slide-up {
+                animation: slideUp 0.8s ease-in-out forwards;
+            }
+        }
+
+        /* Custom scrollbar untuk tampilan yang lebih serasi */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0891b2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-200 overflow-x-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-slate-900 via-gray-900 to-black -z-10"></div>
+    <div class="absolute top-[-20%] left-[-20%] w-96 h-96 bg-cyan-500/10 rounded-full filter blur-3xl animate-pulse -z-10"></div>
+    <div class="absolute bottom-[-20%] right-[-20%] w-96 h-96 bg-indigo-500/10 rounded-full filter blur-3xl animate-pulse animation-delay-4000 -z-10"></div>
+
+    <div id="app" class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-10 animate-fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500 tracking-wider">
+                Financial Command Center
+            </h1>
+            <p class="text-slate-400 mt-2">Dashboard Pribadi untuk Keuangan Harian Anda</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-1 flex flex-col gap-8">
+                <section id="summary" class="animate-slide-up" style="animation-delay: 200ms;">
+                    <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6 shadow-lg shadow-cyan-500/10">
+                        <h2 class="text-2xl font-semibold mb-6 border-b border-slate-600 pb-3 text-cyan-400">Ringkasan Keuangan</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-sm text-slate-400 uppercase tracking-wider">Total Pemasukan</h3>
+                                <p id="total-income" class="text-3xl font-bold text-green-400">Rp 0</p>
+                            </div>
+                            <div>
+                                <h3 class="text-sm text-slate-400 uppercase tracking-wider">Total Pengeluaran</h3>
+                                <p id="total-expense" class="text-3xl font-bold text-red-400">Rp 0</p>
+                            </div>
+                             <div class="pt-4 border-t border-slate-700">
+                                <h3 class="text-lg text-slate-300 uppercase tracking-wider">Saldo Saat Ini</h3>
+                                <p id="balance" class="text-4xl font-bold text-white">Rp 0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="add-transaction" class="animate-slide-up" style="animation-delay: 400ms;">
+                    <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6 shadow-lg shadow-cyan-500/10">
+                        <h2 class="text-2xl font-semibold mb-6 border-b border-slate-600 pb-3 text-cyan-400">Tambah Transaksi Baru</h2>
+                        <form id="transaction-form" class="space-y-5">
+                            <div>
+                                <label for="description" class="block mb-2 text-sm font-medium text-slate-300">Deskripsi</label>
+                                <input type="text" id="description" class="bg-slate-700/50 border border-slate-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5 transition" placeholder="Contoh: Gaji bulanan, Beli kopi" required>
+                            </div>
+                            <div>
+                                <label for="amount" class="block mb-2 text-sm font-medium text-slate-300">Jumlah (Rp)</label>
+                                <input type="number" id="amount" class="bg-slate-700/50 border border-slate-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5 transition" placeholder="Contoh: 50000" required>
+                            </div>
+                            <div class="flex gap-4">
+                                <button type="submit" name="income" class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-transform transform hover:scale-105">
+                                    Pemasukan
+                                </button>
+                                <button type="submit" name="expense" class="w-full text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-transform transform hover:scale-105">
+                                    Pengeluaran
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-8">
+                <section id="savings-goal" class="animate-slide-up" style="animation-delay: 600ms;">
+                    <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6 shadow-lg shadow-cyan-500/10">
+                        <h2 class="text-2xl font-semibold mb-4 text-cyan-400">Target Tabungan Tahunan</h2>
+                        <div class="mb-4">
+                            <label for="goal-amount" class="text-sm text-slate-400">Set Target Anda (Rp):</label>
+                            <input type="number" id="goal-amount" class="w-full mt-1 bg-slate-700/50 border border-slate-600 text-white rounded-lg p-2 focus:ring-cyan-500 focus:border-cyan-500" placeholder="Contoh: 10000000">
+                        </div>
+                        <div class="flex justify-between items-center mb-2 text-sm">
+                            <span class="text-slate-300">Progress</span>
+                            <span id="savings-percentage" class="font-bold text-cyan-300">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4">
+                            <div id="savings-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-4 rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                        </div>
+                        <div class="mt-4 text-center text-slate-400 text-sm">
+                            <p>Terkumpul: <span id="current-savings" class="font-bold text-white">Rp 0</span> dari <span id="target-display" class="font-bold text-white">Rp 10,000,000</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="history" class="animate-slide-up" style="animation-delay: 800ms;">
+                    <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6 shadow-lg shadow-cyan-500/10">
+                        <h2 class="text-2xl font-semibold mb-6 border-b border-slate-600 pb-3 text-cyan-400">Riwayat Transaksi</h2>
+                        <div id="transaction-list-container" class="max-h-[400px] overflow-y-auto pr-2">
+                            <ul id="transaction-list" class="space-y-3">
+                                </ul>
+                            <p id="no-transaction" class="text-center text-slate-500 mt-4">Belum ada transaksi.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+        
+        <footer class="text-center mt-12 py-6 border-t border-slate-800 animate-fade-in" style="animation-delay: 1000ms;">
+            <p class="text-slate-500 text-sm">&copy; 2025 - Dibuat untuk Penggunaan Pribadi Anda.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // === ELEMEN DOM ===
+            const balanceEl = document.getElementById('balance');
+            const totalIncomeEl = document.getElementById('total-income');
+            const totalExpenseEl = document.getElementById('total-expense');
+            const transactionListEl = document.getElementById('transaction-list');
+            const noTransactionEl = document.getElementById('no-transaction');
+            const form = document.getElementById('transaction-form');
+            const descriptionInput = document.getElementById('description');
+            const amountInput = document.getElementById('amount');
+            
+            // Elemen Target Tabungan
+            const goalAmountInput = document.getElementById('goal-amount');
+            const savingsProgressBar = document.getElementById('savings-progress-bar');
+            const savingsPercentage = document.getElementById('savings-percentage');
+            const currentSavingsEl = document.getElementById('current-savings');
+            const targetDisplayEl = document.getElementById('target-display');
+
+            // === STATE & LOCAL STORAGE ===
+            let transactions = JSON.parse(localStorage.getItem('transactions_data')) || [];
+            let savingsGoal = parseFloat(localStorage.getItem('savings_goal')) || 10000000;
+
+            // === FUNGSI UTAMA ===
+
+            // Fungsi untuk memformat angka menjadi format Rupiah
+            const formatCurrency = (amount) => {
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                }).format(amount);
+            };
+
+            // Menambahkan transaksi ke DOM
+            const addTransactionDOM = (transaction) => {
+                const type = transaction.amount > 0 ? 'income' : 'expense';
+                const sign = transaction.amount > 0 ? '' : '-';
+                const item = document.createElement('li');
+
+                item.classList.add(
+                    'flex', 'justify-between', 'items-center', 'p-3', 'rounded-lg', 'transition-all', 'duration-300',
+                    type === 'income' ? 'bg-green-500/10' : 'bg-red-500/10',
+                    'hover:bg-slate-700'
+                );
+                
+                item.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-medium ${type === 'income' ? 'text-green-400' : 'text-red-400'}">${transaction.description}</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="font-semibold ${type === 'income' ? 'text-green-400' : 'text-red-400'}">${sign}${formatCurrency(Math.abs(transaction.amount))}</span>
+                        <button onclick="removeTransaction(${transaction.id})" class="text-slate-500 hover:text-red-500 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                transactionListEl.appendChild(item);
+            };
+
+            // Menghapus transaksi
+            window.removeTransaction = (id) => {
+                transactions = transactions.filter(transaction => transaction.id !== id);
+                updateLocalStorage();
+                init();
+            };
+
+            // Memperbarui ringkasan (saldo, pemasukan, pengeluaran)
+            const updateSummary = () => {
+                const amounts = transactions.map(t => t.amount);
+                const total = amounts.reduce((acc, item) => (acc += item), 0);
+                const income = amounts.filter(item => item > 0).reduce((acc, item) => (acc += item), 0);
+                const expense = (amounts.filter(item => item < 0).reduce((acc, item) => (acc += item), 0)) * -1;
+                
+                balanceEl.innerText = formatCurrency(total);
+                totalIncomeEl.innerText = formatCurrency(income);
+                totalExpenseEl.innerText = formatCurrency(expense);
+
+                updateSavingsProgress(income);
+            };
+
+            // Memperbarui progress tabungan
+            const updateSavingsProgress = (currentIncome) => {
+                targetDisplayEl.innerText = formatCurrency(savingsGoal);
+                goalAmountInput.value = savingsGoal;
+
+                const progress = savingsGoal > 0 ? (currentIncome / savingsGoal) * 100 : 0;
+                const progressClamped = Math.min(progress, 100);
+                
+                savingsProgressBar.style.width = `${progressClamped}%`;
+                savingsPercentage.innerText = `${progressClamped.toFixed(1)}%`;
+                currentSavingsEl.innerText = formatCurrency(currentIncome);
+            };
+
+            // Inisialisasi Aplikasi
+            const init = () => {
+                transactionListEl.innerHTML = '';
+                if (transactions.length === 0) {
+                    noTransactionEl.style.display = 'block';
+                } else {
+                    noTransactionEl.style.display = 'none';
+                    transactions.forEach(addTransactionDOM);
+                }
+                updateSummary();
+            };
+
+            // Update Local Storage
+            const updateLocalStorage = () => {
+                localStorage.setItem('transactions_data', JSON.stringify(transactions));
+                localStorage.setItem('savings_goal', savingsGoal);
+            };
+            
+            // Fungsi untuk handle submit form
+            const handleFormSubmit = (e) => {
+                e.preventDefault();
+
+                if(descriptionInput.value.trim() === '' || amountInput.value.trim() === '') {
+                    alert('Mohon isi deskripsi dan jumlah transaksi.');
+                    return;
+                }
+
+                const type = e.submitter.name;
+                const amount = parseFloat(amountInput.value);
+
+                const transaction = {
+                    id: Math.floor(Math.random() * 100000000),
+                    description: descriptionInput.value,
+                    amount: type === 'expense' ? -amount : amount,
+                };
+
+                transactions.push(transaction);
+                addTransactionDOM(transaction);
+                updateSummary();
+                updateLocalStorage();
+
+                descriptionInput.value = '';
+                amountInput.value = '';
+            };
+
+            // === EVENT LISTENERS ===
+            form.addEventListener('submit', handleFormSubmit);
+
+            goalAmountInput.addEventListener('change', (e) => {
+                const newGoal = parseFloat(e.target.value);
+                if (!isNaN(newGoal) && newGoal > 0) {
+                    savingsGoal = newGoal;
+                    updateLocalStorage();
+                    updateSummary(); // Re-calculate progress
+                }
+            });
+            
+            // Panggil init saat pertama kali dimuat
+            init();
+        });
+    </script>
+</body>
+</html>
